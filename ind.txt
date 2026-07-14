@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeZone - Stop Bullying & Cyberbullying</title>
+    <style>
+        /* --- RESET & BASIC STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        nav {
+            background-color: #1a365d;
+            color: white;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ebf8ff;
+        }
+
+        /* --- HERO SECTION (HALAMAN AWAL) --- */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.92), rgba(43, 108, 176, 0.92)), url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: white;
+            min-height: calc(100vh - 74px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            max-width: 850px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero .intro-text {
+            font-size: 1.2rem;
+            max-width: 700px;
+            color: #e2e8f0;
+            margin-bottom: 25px;
+        }
+
+        /* TAMPILAN POSTER DI HALAMAN AWAL */
+        .poster-container {
+            max-width: 450px;
+            width: 100%;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 4px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .poster-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .cta-btn {
+            background-color: #ecc94b;
+            color: #1a365d;
+            padding: 15px 35px;
+            font-weight: bold;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(236, 201, 75, 0.3);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            background-color: #f6e05e;
+        }
+
+        /* --- SLIDER CONTENT SECTION --- */
+        #main-content {
+            display: none;
+            padding: 40px 20px;
+            min-height: 85vh;
+        }
+
+        .slider-wrapper {
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            background: white;
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border-top: 6px solid #3182ce;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-title {
+            font-size: 1.8rem;
+            color: #1a365d;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        /* GRID UNTUK ISI DI DALAM SLIDE */
+        .slide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        .content-box {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #4299e1;
+        }
+
+        .content-box.danger {
+            border-left-color: #e53e3e;
+        }
+
+        .content-box.success {
+            border-left-color: #48bb78;
+        }
+
+        .content-box h4 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #2d3748;
+        }
+
+        .content-box ul {
+            list-style-position: inside;
+            color: #4a5568;
+        }
+
+        .content-box ul li {
+            margin-bottom: 12px;
+        }
+
+        /* --- LIST UNTUK CARA MENGHADAPI --- */
+        .full-list {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #ecc94b;
+        }
+
+        .full-list-item {
+            margin-bottom: 20px;
+        }
+
+        .full-list-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .full-list-item h5 {
+            font-size: 1.15rem;
+            color: #1a365d;
+            margin-bottom: 5px;
+        }
+
+        .full-list-item p {
+            color: #4a5568;
+            padding-left: 15px;
+            border-left: 2px solid #cbd5e0;
+        }
+
+        /* --- TOMBOL NAVIGASI KANAN KIRI --- */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background-color: #1a365d;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: #2b6cb0;
+        }
+
+        .nav-btn:disabled {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #1a365d;
+            color: #a0aec0;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .slide-grid {
+                grid-template-columns: 1fr;
+            }
+            .slide {
+                padding: 25px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">SafeZone</div>
+    </nav>
+
+    <!-- HERO SECTION (HALAMAN AWAL DENGAN POSTER) -->
+    <section class="hero" id="hero-section">
+        <h1>"Tindakan Bullying hanya membuatmu menjadi lemah"</h1>
+        <p class="intro-text">
+            Perundungan bukanlah tanda kekuatan, melainkan bentuk ketakutan yang disembunyikan. 
+            Baik di lorong sekolah maupun di balik layar digital, dampaknya nyata dan merusak masa depan kita bersama. 
+            Saatnya membuka mata, mengambil sikap, dan memutus rantai perundungan sekarang juga.
+        </p>
+        
+        <!-- Wadah Poster Anti-Perundungan -->
+        <div class="poster-container">
+            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Poster Anti Bullying">
+        </div>
+
+        <button class="cta-btn" id="start-btn" onclick="startExploration()">Pelajari Selengkapnya</button>
+    </section>
+
+    <!-- KONTEN DENGAN SISTEM SLIDER -->
+    <main id="main-content">
+        <div class="slider-wrapper">
+            
+            <!-- SLIDE 1: KENALI -->
+            <div class="slide active">
+                <h2 class="slide-title">Materi 1: Kenali Bullying & Cyberbullying</h2>
+                <div class="slide-grid">
+                    <div class="content-box">
+                        <h4>🔴 Perundungan di Dunia Nyata</h4>
+                        <ul>
+                            <li><strong>Kekerasan Fisik:</strong> Kontak fisik yang sengaja menyakiti seperti memukul, menendang, menjegal, atau merusak dan menyembunyikan barang milik korban.</li>
+                            <li><strong>Kekerasan Verbal & Sosial:</strong> Intimidasi lewat kata-kata seperti mengejek, menyebarkan rumor palsu, memanggil dengan julukan kasar, atau mengucilkan teman dari pergaulan kelas.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box">
+                        <h4>🌐 Cyberbullying (Ranah Digital)</h4>
+                        <ul>
+                            <li><strong>Intimidasi Media Sosial:</strong> Meninggalkan komentar beracun secara massal, membuat akun palsu untuk menjatuhkan, atau menyebarkan foto memalukan di grup obrolan.</li>
+                            <li><strong>Toxic Gaming:</strong> Melakukan penghinaan ekstrem (<em>trash-talk</em>) saat bermain game online, melakukan sabotase tim, hingga meneror ruang pesan pribadi pasca-permainan selesai.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: DAMPAK -->
+            <div class="slide">
+                <h2 class="slide-title">Materi 2: Dampak Nyata Perundungan</h2>
+                <div class="slide-grid">
+                    <div class="content-box">
+                        <h4>Target Korban</h4>
+                        <ul>
+                            <li><strong>Gangguan Mental & Fisik:</strong> Memicu trauma mendalam, kecemasan akut, stres, hingga gejala fisik seperti sakit kepala akibat tekanan pikiran.</li>
+                            <li><strong>Penurunan Akademis:</strong> Kehilangan konsentrasi penuh saat belajar di kelas yang berujung pada anjloknya nilai rapor dan tugas sekolah.</li>
+                            <li><strong>Isolasi Sosial:</strong> Timbul rasa minder berlebih, merasa kesepian karena mengurung diri, hingga muncul rasa takut ekstrem untuk pergi to sekolah.</li>
+                        </ul>
+                    </div>
+                    <div class="content-box danger">
+                        <h4>Bagi Pelaku</h4>
+                        <ul>
+                            <li><strong>Sanksi Tegas Sekolah:</strong> Harus siap menghadapi konsekuensi disiplin yang berat, mulai dari panggilan orang tua, skorsing, hingga dikeluarkan.</li>
+                            <li><strong>Kehilangan Kepercayaan:</strong> Dijauhi oleh lingkungan pertemanan yang sehat karena dicap membawa pengaruh buruk (*toxic*), sehingga hanya dikelilingi kelompok bermasalah.</li>
+                            <li><strong>Merusak Masa Depan:</strong> Membangun rekam jejak digital dan sosial yang buruk, yang dapat mempersulit kelanjutan studi ke jenjang yang lebih tinggi atau menggapai cita-cita.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3: CARA MENGHADAPI -->
+            <div class="slide">
+                <h2 class="slide-title">Materi 3: 5 Langkah Taktis Menghadapinya</h2>
+                <div class="full-list">
+                    <div class="full-list-item">
+                        <h5>1. Tetap Tenang & Jangan Terpancing</h5>
+                        <p>Pelaku perundungan merasa puas jika melihat korbannya marah atau menangis. Tunjukkan sikap tenang. Di dunia digital atau game online, segera gunakan fitur <em>mute</em>, <em>report</em>, atau <em>block</em>.</p>
+                    </div>
+                    <div class="full-list-item">
+                        <h5>2. Amankan Dokumen Bukti</h5>
+                        <p>Jangan langsung menghapus pesan negatif. Segera ambil tangkapan layar (<em>screenshot</em>) obrolan, komentar, atau kiriman kasar sebagai barang bukti konkret saat melakukan pelaporan.</p>
+                    </div>
+                    <div class="full-list-item">
+                        <h5>3. Suarakan & Laporkan ke Pihak Berwenang</h5>
+                        <p>Menyimpan masalah sendiri hanya akan memperpanjang aksi pelaku. Bicaralah kepada orang yang dipercayai, seperti orang tua di rumah, wali kelas, atau guru BK di sekolah.</p>
+                    </div>
+                    <div class="full-list-item">
+                        <h5>4. Jauhi Lingkungan Toxic & Cari Teman Baik</h5>
+                        <p>Segera putuskan hubungan dari kelompok yang suka merundung. Fokuskan energi untuk membangun lingkaran pertemanan baru yang positif dan suportif.</p>
+                    </div>
+                    <div class="full-list-item">
+                        <h5>5. Alihkan Energi untuk Membangun Prestasi</h5>
+                        <p>Balas dendam terbaik adalah pembuktian kualitas diri. Jadikan tekanan sebagai bahan bakar untuk fokus belajar, mendalami hobi kreatif, dan cetaklah prestasi yang membanggakan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4: BANGKIT & BUKTIKAN -->
+            <div class="slide">
+                <h2 class="slide-title">Materi 4: Bangkit dan Buktikan!</h2>
+                <div class="slide-grid">
+                    <div class="content-box success">
+                        <h4>💡 Dari Korban Menjadi Pemenang</h4>
+                        <p style="color: #4a5568; margin-bottom: 10px;">Banyak orang-orang hebat di dunia teknologi, seni, dan olahraga yang dulunya adalah korban perundungan parah di masa sekolah mereka. Namun, mereka memilih untuk tidak menyerah pada keadaan.</p>
+                        <p style="color: #4a5568;">Mereka membalikkan keadaan dengan cara mengabaikan kata-kata kasar, menjauh dari lingkungan beracun, dan fokus 100% mengembangkan potensi diri (seperti belajar coding, menggambar ilustrasi, atau mengasah bakat unik lainnya).</p>
+                    </div>
+                    <div class="content-box success">
+                        <h4>🚀 Pesan Penting Untuk Kita Semua</h4>
+                        <p style="color: #4a5568; margin-bottom: 10px;"><strong>Penghinaan mereka tidak menentukan masa depanmu.</strong> Ingat, satu-satunya opini yang penting adalah opinimu sendiri tentang potensimu.</p>
+                        <p style="color: #4a5568;">Ketika kita fokus berkarya dan mencetak prestasi, para pelaku perundungan akan tertinggal jauh di belakang dengan kelemahan mereka sendiri. Sesuai dengan prinsip kita: <em>Tindakan bullying hanya membuat mereka menjadi lemah.</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TOMBOL NAVIGASI KANAN KIRI -->
+            <div class="nav-buttons">
+                <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)" disabled>← Kembali</button>
+                <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">Lanjut →</button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Tugas Web Edukasi Sekolah. Dibuat dengan penuh kepedulian.</p>
+    </footer>
+
+    <!-- LOGIKA JAVASCRIPT SLIDER -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        function startExploration() {
+            document.getElementById('hero-section').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function changeSlide(direction) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide += direction;
+            
+            if (currentSlide === slides.length) {
+                currentSlide = 0;
+                slides[0].classList.add('active');
+                prevBtn.disabled = true;
+                nextBtn.innerText = "Lanjut →";
+                nextBtn.style.backgroundColor = "#1a365d";
+                document.getElementById('main-content').style.display = 'none';
+                document.getElementById('hero-section').style.display = 'flex';
+                return;
+            }
+
+            slides[currentSlide].classList.add('active');
+            
+            if (currentSlide === 0) {
+                prevBtn.disabled = true;
+            } else {
+                prevBtn.disabled = false;
+            }
+            
+            if (currentSlide === slides.length - 1) {
+                nextBtn.innerText = "Selesai"; // Mengubah teks dari "Selesai Membaca" menjadi "Selesai" saja
+                nextBtn.style.backgroundColor = "#48bb78";
+            } else {
+                nextBtn.innerText = "Lanjut →";
+                nextBtn.style.backgroundColor = "#1a365d";
+            }
+        }
+    </script>
+</body>
+</html>
